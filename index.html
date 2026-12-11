@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#21142f">
+  <meta name="description" content="Pixel Bloom Lab: an original kawaii sprite and composition studio.">
+  <title>Pixel Bloom Lab™ — Sprite Atelier</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Pixel Bloom Lab home">
+        <span class="brand-mark">✿</span>
+        <span><strong>PIXEL BLOOM LAB<span class="tm">™</span></strong><small>SPRITE & COMPOSITION ATELIER</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">☼</button>
+        <button class="button button-gold" id="exportSvg" type="button">Export SVG <span>↗</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">✧ INDEPENDENT CREATIVE SOFTWARE · P002</p>
+          <h1>Make something<br><em>strangely lovely.</em></h1>
+          <p class="hero-sub">A tiny universe of original sprites, curious ornaments and beautifully odd little compositions.</p>
+          <div class="collection-switch" role="group" aria-label="Choose visual collection">
+            <button class="collection active" data-collection="shadow" type="button">☾ Shadow Bloom</button>
+            <button class="collection" data-collection="sugar" type="button">♡ Sugar Bloom</button>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+          <span class="orbit-star">✦</span><span class="orbit-moon">☾</span><span class="orbit-flower">✿</span>
+          <span class="orbit-skull">☠</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Composition editor">
+        <div class="panel asset-panel">
+          <div class="panel-heading"><div><span class="eyebrow">01 / ASSET LIBRARY</span><h2>Little curiosities</h2></div><span class="panel-count" id="assetCount">12 SPRITES</span></div>
+          <div class="category-tabs" role="group" aria-label="Sprite category">
+            <button class="category active" data-category="all" type="button">All</button>
+            <button class="category" data-category="creatures" type="button">Familiars</button>
+            <button class="category" data-category="floral" type="button">Flora</button>
+            <button class="category" data-category="occult" type="button">Occult</button>
+            <button class="category" data-category="deco" type="button">Deco</button>
+          </div>
+          <div class="asset-grid" id="assetGrid" aria-live="polite"></div>
+          <p class="micro-note">Tap a sprite to add it to your composition. All artwork in this starter library is original SVG.</p>
+        </div>
+
+        <div class="panel stage-panel">
+          <div class="panel-heading stage-heading">
+            <div><span class="eyebrow">02 / COMPOSITION ENGINE</span><h2>Your little world</h2></div>
+            <div class="stage-actions">
+              <button class="small-button" id="clearCanvas" type="button">Clear</button>
+              <button class="small-button" id="downloadPng" type="button">PNG ↓</button>
+            </div>
+          </div>
+          <div class="canvas-wrap" id="canvasWrap">
+            <svg id="artboard" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-label="Your editable kawaii composition">
+              <defs>
+                <pattern id="checker" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <rect width="18" height="18" fill="#fff"/>
+                  <rect width="9" height="9" fill="#ece8ef"/><rect x="9" y="9" width="9" height="9" fill="#ece8ef"/>
+                </pattern>
+              </defs>
+              <rect id="boardBackground" width="720" height="460" fill="#f7e9d8"/>
+              <g id="composition"></g>
+            </svg>
+            <div class="canvas-caption"><span>720 × 460 px</span><span id="selectionCaption">NO LAYER SELECTED</span></div>
+          </div>
+          <div class="canvas-toolbar">
+            <label class="toggle-label"><input id="transparentToggle" type="checkbox"> Transparent background</label>
+            <label class="select-label">Canvas
+              <select id="canvasSize">
+                <option value="720,460">Landscape · 720 × 460</option>
+                <option value="600,600">Square · 600 × 600</option>
+                <option value="460,720">Portrait · 460 × 720</option>
+                <option value="800,240">Banner · 800 × 240</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <aside class="panel inspector-panel">
+          <div class="panel-heading"><div><span class="eyebrow">03 / LAYER INSPECTOR</span><h2>Fine-tune</h2></div><span class="inspector-gem">✧</span></div>
+          <div id="emptyInspector" class="empty-inspector"><span>✿</span><strong>Select a sprite</strong><p>Choose an item on the canvas or add one from the library to edit its placement.</p></div>
+          <div id="controls" class="controls hidden">
+            <div class="selected-name"><span id="selectedIcon">✿</span><strong id="selectedName">Sprite</strong></div>
+            <label>Scale <output id="scaleOutput">100%</output><input id="scaleRange" type="range" min="30" max="220" value="100"></label>
+            <label>Rotation <output id="rotateOutput">0°</output><input id="rotateRange" type="range" min="-180" max="180" value="0"></label>
+            <div class="position-grid">
+              <label>X position<input id="xPosition" type="number" min="0" max="720" value="360"></label>
+              <label>Y position<input id="yPosition" type="number" min="0" max="460" value="230"></label>
+            </div>
+            <div class="layer-buttons">
+              <button class="small-button" id="sendBack" type="button">Send back</button>
+              <button class="small-button" id="bringFront" type="button">Bring front</button>
+            </div>
+            <button class="danger-button" id="deleteLayer" type="button">Remove selected sprite ×</button>
+          </div>
+          <div class="divider"></div>
+          <div class="layers-heading"><strong>Layer stack</strong><span id="layerCount">0</span></div>
+          <ol class="layer-list" id="layerList"><li class="layer-empty">Your layers will appear here.</li></ol>
+          <div class="export-note"><span>✧</span><p><strong>Studio note</strong><br>SVG keeps your artwork crisp at any size. PNG export creates a raster image for sharing.</p></div>
+        </aside>
+      </section>
+    </main>
+    <footer><span>PIXEL BLOOM LAB™ · P002</span><span>MADE OF PIXELS, PETALS & A LITTLE MISCHIEF ☾</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
