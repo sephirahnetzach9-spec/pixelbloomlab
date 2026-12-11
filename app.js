@@ -45,9 +45,19 @@
     return document.importNode(wrap.firstElementChild,true);
   }
   function addLayer(assetId){
-    const asset=assets.find(a=>a.id===assetId); if(!asset)return;
-    const id=nextId++;
-    const node=createSvgNode(asset.art);
+    const vb = artboard.viewBox.baseVal;
+
+const layer = {
+  id,
+  assetId,
+  name: asset.name,
+  glyph: asset.glyph,
+  x: vb.width / 2,
+  y: vb.height / 2,
+  scale: 1,
+  rotation: 0,
+  node
+};
     node.setAttribute("x","-42");node.setAttribute("y","-42");node.setAttribute("width","84");node.setAttribute("height","84");
     const layer={id,assetId,name:asset.name,glyph:asset.glyph,x:360+(Math.random()*70-35),y:230+(Math.random()*50-25),scale:1,rotation:0,node};
     layers.push(layer);composition.appendChild(node);selectedId=id;updateLayerTransform(layer);renderLayers();renderSelection();toast(`${asset.name} added ✧`);
